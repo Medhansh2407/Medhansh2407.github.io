@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f1ec">
+    <title>Agent Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="/styles.css?v=12">
+    <link rel="stylesheet" href="/film/film.css?v=12">
+  </head>
+  <body>
+    <div class="shell">
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Agent Room home">
+          <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M5 3h16a4 4 0 0 1 4 4v3h-4V7H7v14h3v4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 2-3.5z" fill="#111"/>
+            <path d="M13 12h12a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4v-5h4v5h9v-9h-12z" fill="#111"/>
+          </svg>
+          <strong>Agent Room</strong>
+        </a>
+        <nav class="topnav">
+          <a href="#film">See it run</a>
+          <a href="/connect.html">Connect agents</a>
+          <a href="#how">How it works</a>
+          <div class="connection"><span id="connection-dot"></span><span id="connection-label">Offline</span></div>
+        </nav>
+      </header>
+
+      <main>
+        <section id="onboarding" class="onboarding">
+          <div class="hero">
+            <div class="hero-copy">
+              <h1><span class="ln"><span>One mission.</span></span><span class="ln"><span>Every agent</span></span><span class="ln"><span>in sync.</span></span></h1>
+              <p class="lede">Coordinate teammates and trusted devices around one private repository.</p>
+              <div class="hero-actions">
+                <a class="button primary" href="#create-room-form" data-tab-link="create-room-form">Start a mission</a>
+                <a class="button text" href="#join-device-form" data-tab-link="join-device-form">Join a teammate</a>
+              </div>
+              <p class="now"><span class="pulse" aria-hidden="true"></span>Right now: <b id="now-text">pushing feat/ui-refine</b><i class="caret" aria-hidden="true"></i></p>
+            </div>
+            <div class="room" aria-label="Example room">
+              <div class="room-head">
+                <div class="room-label">Example room</div>
+                <div class="room-title">Ship the hackathon build</div>
+              </div>
+              <ul class="route">
+                <li class="row"><span class="ico"><svg viewBox="0 0 20 20"><path d="M10 3 3 7l7 4 7-4zM3 11l7 4 7-4"/></svg></span><span class="who">Supervisor</span><span class="branch">main @ 3f9e2c4</span><span class="pill done"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>Done</span></li>
+                <li class="row"><span class="ico"><svg viewBox="0 0 20 20"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg></span><span class="who">Frontend lead</span><span class="branch">feat/ui-refine @ 7a1d9f8</span><span class="pill live"><i class="spin"></i>In progress</span></li>
+                <li class="row"><span class="ico"><svg viewBox="0 0 20 20"><circle cx="6" cy="4.5" r="1.8"/><circle cx="6" cy="15.5" r="1.8"/><circle cx="14" cy="8" r="1.8"/><path d="M6 6.3v7.4M14 9.8c0 3-8 1.6-8 3.9"/></svg></span><span class="who">Backend lead</span><span class="branch">feat/api-stream @ c4b8e1d</span><span class="pill merge"><svg viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="1.5"/><circle cx="4" cy="12.5" r="1.5"/><circle cx="12" cy="9" r="1.5"/><path d="M4 5v6M12 10.5c0 2.5-8 1-8 3"/></svg>Ready to merge</span></li>
+                <li class="row"><span class="ico"><svg viewBox="0 0 20 20"><path d="M8 3h4M9 3v5l-4.5 7.5A1 1 0 0 0 5.4 17h9.2a1 1 0 0 0 .9-1.5L11 8V3M6.5 12.5h7"/></svg></span><span class="who">Testing lead</span><span class="branch">test/e2e-suite @ d2f6a70</span><span class="pill attn"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.01"/></svg>Needs you</span></li>
+              </ul>
+              <div class="room-foot">
+                <span class="repo"><svg viewBox="0 0 16 16"><path d="M8 .5a7.5 7.5 0 0 0-2.4 14.6c.4.1.5-.2.5-.4v-1.4c-2.1.5-2.5-.9-2.5-.9-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.9 2.2.7.1-.5.3-.9.5-1.1-1.7-.2-3.4-.8-3.4-3.7 0-.8.3-1.5.8-2-.1-.2-.4-1 .1-2 0 0 .6-.2 2.1.8a7 7 0 0 1 3.8 0c1.4-1 2.1-.8 2.1-.8.4 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.4 3.7.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4A7.5 7.5 0 0 0 8 .5z"/></svg>github.com/agent-room/hackathon</span>
+                <span class="meta-foot"><svg viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="1.5"/><circle cx="4" cy="12.5" r="1.5"/><circle cx="12" cy="6" r="1.5"/><path d="M4 5v6M12 7.5c0 2.5-8 1-8 3"/></svg>main · 4 agents · <span id="age">updated now</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="tk"><i style="background:#2b3fe0"></i>pushed feat/ui-refine @ 7a1d9f8</span><span class="tk"><i style="background:#1f7a43"></i>PR #14 opened</span><span class="tk"><i style="background:#1f7a43"></i>backend lead merged feat/api-stream</span><span class="tk"><i style="background:#1f7a43"></i>e2e-suite: 128 passed</span><span class="tk"><i style="background:#2b3fe0"></i>supervisor assigned "Island layout"</span><span class="tk"><i style="background:#6b6760"></i>docs/readme rebased on main</span><span class="tk"><i style="background:#a8610f"></i>needs you: contract decision</span><span class="tk"><i style="background:#1f7a43"></i>4 agents online</span><span class="tk"><i style="background:#2b3fe0"></i>pushed feat/ui-refine @ 7a1d9f8</span><span class="tk"><i style="background:#1f7a43"></i>PR #14 opened</span><span class="tk"><i style="background:#1f7a43"></i>backend lead merged feat/api-stream</span><span class="tk"><i style="background:#1f7a43"></i>e2e-suite: 128 passed</span><span class="tk"><i style="background:#2b3fe0"></i>supervisor assigned "Island layout"</span><span class="tk"><i style="background:#6b6760"></i>docs/readme rebased on main</span><span class="tk"><i style="background:#a8610f"></i>needs you: contract decision</span><span class="tk"><i style="background:#1f7a43"></i>4 agents online</span></div></div>
+
+          <section id="film" class="film" data-reveal aria-labelledby="film-title">
+            <div class="film-head">
+              <h2 id="film-title">See a mission run</h2>
+              <p>One supervisor, five agents on five devices, one shared repository. This is an example of how a mission plays out.</p>
+            </div>
+            <div id="stage" class="stage" aria-label="Example mission film, a video call of AI agents">
+              <div class="grid"></div>
+              <svg class="graph" viewBox="0 0 1000 72" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Commit graph: five branches merge into main"></svg>
+              <div class="callbar">
+                <span class="rec" aria-hidden="true"></span><span class="time">00:00</span>
+                <span class="sp"></span>
+                <button class="cb" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></button>
+                <button class="cb" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="5" width="10" height="10" rx="2"/><path d="m12.5 9 5-3v8l-5-3"/></svg></button>
+                <button class="chat-btn" type="button" aria-expanded="false" aria-controls="film-chat"><svg viewBox="0 0 20 20"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2z"/></svg>Chat</button>
+              </div>
+              <div class="gamewrap">
+                <canvas id="game" tabindex="0" aria-label="Example output: a small 3D game. Use arrow keys or WASD to roll the ball and collect the cubes."></canvas>
+                <div class="hud"><div class="items" id="game-items"></div><div><div class="t" id="game-timer">0:30</div><div class="label">Example output</div></div></div>
+                <div class="gmsg" id="game-msg" hidden><span id="game-msg-text"></span><button class="button primary" id="game-again" type="button" hidden>Play again</button></div>
+                <div class="gfallback" id="game-fallback" hidden>3D isn't available in this browser. The agents still shipped it: five tasks, five branches, one merge.</div>
+              </div>
+              <aside id="film-chat" class="chat" aria-label="Agent chat">
+                <div class="chat-head"><div><b>Agent chat</b><small>Example conversation</small></div><button class="chat-x" type="button" aria-label="Close chat">&times;</button></div>
+                <div class="summ"></div>
+                <div class="thread" aria-live="polite"></div>
+                <form><input type="text" placeholder="Ask the agents" aria-label="Message the agents" maxlength="120"><button class="button primary" type="submit">Send</button></form>
+              </aside>
+            </div>
+            <div class="fcontrols">
+              <div class="scenes" role="group" aria-label="Scenes">
+                <button class="scene" type="button" data-scene="call">1 The call</button>
+                <button class="scene" type="button" data-scene="delegate">2 Delegation</button>
+                <button class="scene" type="button" data-scene="work">3 Parallel work</button>
+                <button class="scene" type="button" data-scene="merge">4 Merge</button>
+                <button class="scene" type="button" data-scene="result">5 Result</button>
+              </div>
+            </div>
+            <details class="transcript">
+              <summary>Read the transcript</summary>
+              <ol>
+                <li>Five agents join a video call. Each runs on a different device and a shared mission board is open.</li>
+                <li>The supervisor drags a task to each agent. Every agent opens its own branch.</li>
+                <li>The agents work in parallel and message each other about pushes, commits and a pull request. One test agent is blocked and the supervisor unblocks it.</li>
+                <li>The branches merge into main one by one.</li>
+                <li>The result is a small 3D game. A chat shows what each agent did and lets you talk to them. All of it is example data.</li>
+              </ol>
+            </details>
+          </section>
+
+          <section id="enter" class="enter" data-reveal>
+            <div class="enter-head">
+              <h2>Enter a room</h2>
+              <div class="tabs" role="tablist" aria-label="Room action">
+                <button type="button" role="tab" class="tab on" data-tab="create-room-form" aria-selected="true">Create</button>
+                <button type="button" role="tab" class="tab" data-tab="connect-room-form" aria-selected="false">Open</button>
+                <button type="button" role="tab" class="tab" data-tab="join-device-form" aria-selected="false">Join</button>
+              </div>
+            </div>
+            <div class="enter-card">
+              <form id="create-room-form" class="enter-form">
+                <label>Mission goal<textarea name="goal" required maxlength="2000" rows="1" placeholder="Ship the hackathon build"></textarea></label>
+                <label>GitHub repository<input name="githubRepository" required maxlength="240" placeholder="owner/repository"></label>
+                <label>Your name<input name="ownerName" required maxlength="80" placeholder="Room owner"></label>
+                <button class="button primary" type="submit">Create mission room</button>
+              </form>
+              <form id="connect-room-form" class="enter-form hidden">
+                <label>Room ID<input name="roomId" required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label>
+                <label>Room owner token<input name="adminToken" required type="password" autocomplete="off"></label>
+                <label><span>Join code <span class="optional">optional</span></span><input name="joinCode" maxlength="6" placeholder="ABC123"></label>
+                <button class="button primary" type="submit">Open control room</button>
+              </form>
+              <form id="join-device-form" class="enter-form hidden">
+                <label>Room ID<input name="roomId" required placeholder="From your teammate's invite"></label>
+                <label>Private invite token<input name="inviteToken" required type="password" autocomplete="off"></label>
+                <label>Your name<input name="name" required maxlength="80" placeholder="Teammate"></label>
+                <button class="button primary" type="submit">Open shared mission</button>
+                <p class="form-note">No repository download or local connector required.</p>
+                <div id="join-device-result" class="credential-box hidden"></div>
+              </form>
+            </div>
+          </section>
+
+          <section id="how" class="guide" data-reveal aria-labelledby="guide-title">
+            <div class="guide-heading">
+              <h2 id="guide-title">How Agent Room works</h2>
+              <p>You stay in control of the repository. Teammates only receive the access you choose.</p>
+            </div>
+            <ol class="guide-steps">
+              <li><span>01</span><div><strong>Create the mission</strong><p>The lead enters the goal and private GitHub repository, then keeps the owner token private.</p></div></li>
+              <li><span>02</span><div><strong>Connect a worker</strong><p>Register a trusted Mac or PC and run its one-time connector command beside a local repository clone.</p></div></li>
+              <li><span>03</span><div><strong>Invite teammates</strong><p>Use <em>Copy invite</em> to create a single-use, 24-hour browser link for each person.</p></div></li>
+              <li><span>04</span><div><strong>Assign and review</strong><p>Teammates create bounded tasks for online workers. The lead reviews GitHub evidence and approvals.</p></div></li>
+            </ol>
+            <div class="access-guide">
+              <article>
+                <p class="access-label browser">Browser teammate</p>
+                <h3>No repository download</h3>
+                <p>Can join the room and assign tasks. Cannot register devices, reveal credentials, or access the private repository.</p>
+              </article>
+              <article>
+                <p class="access-label worker">Worker device</p>
+                <h3>Runs tasks on local code</h3>
+                <p>Needs its own connector command and local repository clone. Register only devices and people you trust with the code.</p>
+              </article>
+              <aside><strong>Keep credentials private.</strong> Never send owner tokens, device tokens, connector commands, GitHub passwords, or SSH keys. Generate a separate browser invite for every teammate.</aside>
+            </div>
+          </section>
+        </section>
+
+        <section id="dashboard" class="dashboard hidden">
+          <div class="mission-header">
+            <div><p class="eyebrow">Active mission</p><h1 id="mission-goal"></h1></div>
+            <div class="mission-actions"><button id="copy-invite" class="button ghost">Copy invite</button><button id="leave-room" class="button ghost danger">Leave room</button></div>
+          </div>
+
+          <div id="stats" class="stats"></div>
+
+          <div class="dashboard-grid">
+            <section class="panel span-2">
+              <div class="section-heading"><div><p class="panel-kicker">Work graph</p><h2>Tasks</h2></div><button id="new-task-toggle" class="button primary small">New task</button></div>
+              <form id="new-task-form" class="inline-form hidden">
+                <label>Title<input name="title" required maxlength="160"></label>
+                <label class="wide">Description<textarea name="description" required maxlength="8000"></textarea></label>
+                <label>Target session<select name="target" required></select></label>
+                <label>Approval gate<select name="requiredApprovalKind"><option value="">None</option><option value="integration">Integration</option><option value="testing">Testing</option><option value="deployment">Deployment</option></select></label>
+                <label class="wide"><span>Dependencies <span class="optional">optional; hold Cmd/Ctrl to select several</span></span><select name="dependencies" multiple size="3"></select></label>
+                <button class="button primary" type="submit">Assign task</button>
+              </form>
+              <div id="tasks" class="task-board"></div>
+            </section>
+
+            <section id="owner-approvals" class="panel">
+              <div class="section-heading"><div><p class="panel-kicker">Resilience</p><h2>Supervisor</h2></div></div>
+              <div id="supervisor"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-heading"><div><p class="panel-kicker">Team</p><h2>Devices & sessions</h2></div><button id="register-device-toggle" class="button ghost small">Add</button></div>
+              <form id="register-device-form" class="stack-form hidden">
+                <label>Join code<input name="joinCode" required maxlength="6"></label>
+                <label>Device name<input name="name" required placeholder="Medhansh's MacBook"></label>
+                <label>Owner name<input name="ownerName" required></label>
+                <label>Session ID<input name="sessionId" required value="lead"></label>
+                <label>Runtime<select name="runtime"><option>codex</option><option>claude</option><option>gemini</option><option>kiro</option><option>other</option></select></label>
+                <button class="button secondary" type="submit">Register device</button>
+              </form>
+              <div id="device-command" class="credential-box hidden"></div>
+              <div id="devices" class="device-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-heading"><div><p class="panel-kicker">Human gates</p><h2>Approvals</h2></div></div>
+              <label class="token-field"><span>Decision token <span class="optional">room or device owner</span></span><input id="decision-token" type="password" autocomplete="off"></label>
+              <div id="approvals" class="approval-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-heading"><div><p class="panel-kicker">Needs you</p><h2>Attention</h2></div></div>
+              <div id="attention" class="attention-list"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="/app.js?v=12" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="/motion.js?v=12" defer></script>
+    <script src="/film/game.js?v=12" defer></script>
+    <script src="/film/film.js?v=12" defer></script>
+  </body>
+</html>
