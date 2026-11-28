@@ -11,7 +11,7 @@
     <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="./styles.css?v=33">
     <link rel="stylesheet" href="./film/film.css?v=32">
-    <link rel="stylesheet" href="./extras.css?v=39">
+    <link rel="stylesheet" href="./extras.css?v=40">
   </head>
   <body>
     <div class="shell">
@@ -41,23 +41,25 @@
             <div class="hero-copy">
               <h1><span class="ln"><span>One mission.</span></span><span class="ln"><span>Every agent</span></span><span class="ln"><span>in sync.</span></span></h1>
               <p class="lede">Give your AI agents one shared goal. They split the work, save it to your GitHub repo, and you approve the result.</p>
+              <p class="voiceos-note"><span>VOICEOS</span> Speak to one agent or run the whole room like a live meeting.</p>
               <div class="hero-actions">
                 <a class="button primary" href="#create-room-form" data-tab-link="create-room-form">Start a mission</a>
                 <a class="button text" href="#join-device-form" data-tab-link="join-device-form">Join a teammate</a>
               </div>
               <p class="now"><span class="pulse" aria-hidden="true"></span>Right now: <b id="now-text">pushing feat/ui-refine</b><i class="caret" aria-hidden="true"></i></p>
             </div>
-            <div class="spider-stage" data-gyro-stage aria-label="Interactive 3D mechanical spider command core. Move the pointer to inspect; click to pause the rings.">
+            <div class="spider-stage" data-gyro-stage aria-label="Interactive blue Claude command core with animated orbital rings. Move the pointer to inspect; use the button to pause the orbit.">
               <div class="stage-grid" aria-hidden="true"></div>
-              <div class="stage-status"><i></i><span>COMMAND CORE</span><b>ONLINE</b></div>
+              <div class="stage-status"><i></i><span>CLAUDE CORE</span><b>ONLINE</b></div>
               <div class="gyro-rig" aria-hidden="true">
                 <span class="gyro-ring ring-a"></span><span class="gyro-ring ring-b"></span><span class="gyro-ring ring-c"></span>
                 <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span>
-                <img src="./assets/agent-spider.png" width="1254" height="1254" alt="" fetchpriority="high">
+                <span class="orbit-dot dot-c"></span>
+                <img class="claude-core" src="./assets/claude-angry-blue.png" width="1254" height="1254" alt="" fetchpriority="high">
                 <span class="core-glow"></span>
               </div>
-              <div class="stage-readout"><span>GYRO // 360°</span><span>03 NODES LINKED</span></div>
-              <button id="gyro-toggle" class="stage-pause" type="button" aria-pressed="false">Pause rotation</button>
+              <div class="stage-readout"><span>CLAUDE // 360°</span><span>VOICEOS READY</span></div>
+              <button id="gyro-toggle" class="stage-pause" type="button" aria-pressed="false">Pause orbit</button>
               <p class="stage-hint">MOVE TO INSPECT</p>
             </div>
           </div>
@@ -387,7 +389,7 @@
     <script src="./api-config.js?v=1"></script>
     <script src="./shared.js?v=26"></script>
     <script src="./app.js?v=28" defer></script>
-    <script src="./hero3d.js?v=1" defer></script>
+    <script src="./hero3d.js?v=2" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="./motion.js?v=30" defer></script>
     <script src="./film/film.js?v=33" defer></script>

@@ -30,7 +30,7 @@
   toggle.addEventListener("click", () => {
     const paused = stage.classList.toggle("inspection-paused");
     toggle.setAttribute("aria-pressed", String(paused));
-    toggle.textContent = paused ? "Resume rotation" : "Pause rotation";
+    toggle.textContent = paused ? "Resume orbit" : "Pause orbit";
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelAnimationFrame(raf);
