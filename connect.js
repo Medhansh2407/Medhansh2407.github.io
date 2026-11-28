@@ -1,11 +1,12 @@
-// Connect page. Uses the Agent Room API when this origin serves it. When it doesn't (a static
-// preview), it falls back to a demo that lives in this browser, so the flow can still be tried
-// by opening the shared link in a second tab.
+// Connect page. Real backend mode is the default. The browser-only demo is available only with
+// ?demo=1 so an unreachable server can never look like a successful room connection.
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const KEY = "agent-room-connect-v1";
+  const CONTROL_KEY = "agent-room-control-v1";
   const DEMO = "agent-room-connect-demo-v1";
   const params = new URLSearchParams(location.search);
+  const server = window.AgentRoomConfig;
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else n.setAttribute(k, v); }
@@ -19,14 +20,22 @@
   };
   const setConn = (on, label) => { $("#connection-dot").className = on ? "online" : ""; $("#connection-label").textContent = label; };
 
-  // ---- backend: real API, or a demo in localStorage
-  let demo = false;
+  // ---- backend: real API, or an explicitly requested demo in localStorage
+  let demo = params.get("demo") === "1";
   async function detect() {
-    try { const r = await fetch("/health"); demo = !(r.ok && (await r.json()).ok); } catch { demo = true; }
     if (demo) {
       const b = $("#demo-banner");
       b.hidden = false;
-      b.textContent = "Demo mode: no Agent Room server answered on this address, so rooms live in this browser only. Open the shared link in a second tab to see an agent connect.";
+      b.textContent = "Explicit demo mode: rooms stay in this browser and do not connect real agents.";
+      return;
+    }
+    let online = false;
+    try { const r = await fetch(server.url("/health")); online = r.ok && (await r.json()).ok; } catch {}
+    setConn(online, online ? "Server online" : "Server offline");
+    if (!online) {
+      const b = $("#demo-banner");
+      b.hidden = false;
+      b.textContent = `Cannot reach ${server.server}. No demo room was created. Start the backend or pass ?server=https://your-server.`;
     }
   }
   const store = () => JSON.parse(localStorage.getItem(DEMO) || "{}");
@@ -35,7 +44,7 @@
   async function http(path, opts = {}) {
     const headers = { "content-type": "application/json" };
     if (opts.token) headers.authorization = `Bearer ${opts.token}`;
-    const r = await fetch(path, { method: opts.method || "GET", headers, ...(opts.body ? { body: JSON.stringify(opts.body) } : {}) });
+    const r = await fetch(server.url(path), { method: opts.method || "GET", headers, ...(opts.body ? { body: JSON.stringify(opts.body) } : {}) });
     const p = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(p.message || `Request failed (${r.status})`);
     return p;
@@ -90,6 +99,8 @@
     const u = new URL("/connect.html", location.origin);
     u.searchParams.set("room", auth.roomId);
     u.searchParams.set("join", auth.joinCode);
+    u.searchParams.set("server", server.server);
+    if (demo) u.searchParams.set("demo", "1");
     return u.toString();
   };
 
@@ -121,6 +132,9 @@
   function start() {
     $("#share-link").value = link();
     $("#owner-token").textContent = auth.adminToken;
+    const dashboard = $("#open-dashboard");
+    dashboard.hidden = demo;
+    dashboard.href = `/?server=${encodeURIComponent(server.server)}`;
     setStep(2);
     known = new Set();
     clearInterval(timer);
@@ -136,8 +150,12 @@
       const f = new FormData(e.currentTarget);
       try {
         const room = await api.createRoom({ goal: f.get("goal"), ownerName: f.get("ownerName"), githubRepository: String(f.get("githubRepository")).trim() });
-        auth = { roomId: room.roomId, joinCode: room.joinCode, adminToken: room.adminToken, demo };
+        auth = { roomId: room.roomId, joinCode: room.joinCode, adminToken: room.adminToken, demo, server: server.server };
         localStorage.setItem(KEY, JSON.stringify(auth));
+        if (!demo) localStorage.setItem(CONTROL_KEY, JSON.stringify({
+          roomId: room.roomId, joinCode: room.joinCode, adminToken: room.adminToken,
+          accessRole: "room_owner", server: server.server,
+        }));
         start();
       } catch (err) { $("#live-goal").textContent = err.message; }
     });
@@ -148,13 +166,16 @@
       e.currentTarget.textContent = t.hidden ? "Show" : "Hide";
     });
     $("#new-room").addEventListener("click", () => {
-      clearInterval(timer); localStorage.removeItem(KEY); auth = null; known = new Set();
+      clearInterval(timer); localStorage.removeItem(KEY); localStorage.removeItem(CONTROL_KEY); auth = null; known = new Set();
       $("#share-link").value = ""; $("#live-list").replaceChildren();
       $("#live-repo").textContent = "No repository linked yet"; $("#live-goal").textContent = "Waiting for step 1";
       $("#live-foot").textContent = "0 agents connected"; $("#live-sync").textContent = "";
       setStep(1); setConn(false, "Not connected");
     });
-    if (auth && auth.demo === demo) start(); else setStep(1);
+    if (auth && auth.demo === demo && (demo || auth.server === server.server)) start(); else {
+      if (auth && !demo) { localStorage.removeItem(KEY); auth = null; }
+      setStep(1);
+    }
   }
 
   // ---- agent view (opened from the shared link)
@@ -165,12 +186,14 @@
     if (info) $("#agent-repo").textContent = info.githubRepository;
     $("#agent-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const f = Object.fromEntries(new FormData(e.currentTarget));
+      const formElement = e.currentTarget;
+      const submitButton = formElement.querySelector("button[type=submit]");
+      const f = Object.fromEntries(new FormData(formElement));
       const box = $("#agent-result");
       try {
         const d = await api.register(roomId, joinCode, f);
         const cmd = [
-          `AGENT_ROOM_SERVER=${location.origin}`, `AGENT_ROOM_ID=${roomId}`,
+          `AGENT_ROOM_SERVER=${server.server}`, `AGENT_ROOM_ID=${roomId}`,
           `AGENT_ROOM_DEVICE_ID=${d.deviceId}`, `AGENT_ROOM_DEVICE_TOKEN=${d.deviceToken}`,
           ...(d.githubRepository ? [`AGENT_ROOM_GITHUB_REPO=${d.githubRepository}`] : []),
           "AGENT_ROOM_AUTO_RUN=true", "AGENT_ROOM_WORKDIR=/path/to/private/repo",
@@ -183,7 +206,7 @@
           el("pre", {}, cmd), btn);
         box.classList.remove("hidden");
         setConn(true, "Connected");
-        e.currentTarget.querySelector("button").disabled = true;
+        submitButton.disabled = true;
       } catch (err) { box.replaceChildren(el("p", { class: "credential-warning" }, err.message)); box.classList.remove("hidden"); }
     });
   }
