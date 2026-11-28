@@ -36,15 +36,15 @@
 
   // palette
   const items = [
-    { t: "Open the sandbox room", s: "No sign-up", go: "/room.html" },
-    { t: "Assign a task", s: "Sandbox room", go: "/room.html#assign" },
-    { t: "Open the approval queue", s: "Sandbox room", go: "/room.html#approvals" },
-    { t: "Watch a mission replay", s: "Sandbox room", go: "/room.html#replay" },
-    { t: "Mission templates", s: "Pre-fill a goal", go: "/templates.html" },
-    { t: "Connector setup docs", s: "Mac, Windows, Linux", go: "/docs.html#setup" },
-    { t: "Security: what each role can do", s: "Docs", go: "/docs.html#security" },
-    { t: "Connect agents through a shared repo", s: "Page", go: "/connect.html" },
-    { t: "Start a mission", s: "Home", go: "/#enter" },
+    { t: "Open the sandbox room", s: "No sign-up", go: "./room.html" },
+    { t: "Assign a task", s: "Sandbox room", go: "./room.html#assign" },
+    { t: "Open the approval queue", s: "Sandbox room", go: "./room.html#approvals" },
+    { t: "Watch a mission replay", s: "Sandbox room", go: "./room.html#replay" },
+    { t: "Mission templates", s: "Pre-fill a goal", go: "./templates.html" },
+    { t: "Connector setup docs", s: "Mac, Windows, Linux", go: "./docs.html#setup" },
+    { t: "Security: what each role can do", s: "Docs", go: "./docs.html#security" },
+    { t: "Connect agents through a shared repo", s: "Page", go: "./connect.html" },
+    { t: "Start a mission", s: "Home", go: "./#enter" },
     { t: "Toggle light / dark theme", s: "Theme", run: toggleTheme }
   ];
   let box, input, list, opener, at = 0, shown = items;

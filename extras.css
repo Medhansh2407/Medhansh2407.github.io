@@ -227,3 +227,114 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .kbd-btn kbd { margin-left: -3px; }
 .kbd-btn kbd + kbd { margin-left: 0; }
 .kbd-ico { flex: none; color: var(--text-2); }
+
+/* Final palette: warm modern-retro instrument panel */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  color-scheme: dark;
+  --bg: #110f0c;
+  --surface: #1a1612;
+  --raised: #242018;
+  --bar: rgba(17, 15, 12, .9);
+  --bar-line: rgba(244, 234, 215, .13);
+  --line: rgba(244, 234, 215, .09);
+  --line-strong: rgba(244, 234, 215, .18);
+  --text: #f4ead7;
+  --text-2: #b9ad98;
+  --text-3: #827866;
+  --accent: #ff6b35;
+  --accent-hover: #ff875b;
+  --signal: #d6ef78;
+  --ok: #a9c86e;
+  --warn: #efb75b;
+  --bad: #e7634f;
+  --dark: #0a0907;
+  --dark-2: #18130f;
+  --dark-text: #f4ead7;
+  --dark-muted: #8e8371;
+  --ring: 0 0 0 1px rgba(244, 234, 215, .1);
+  --lift-1: 0 2px 2px rgba(0, 0, 0, .34);
+  --lift-2: 0 12px 28px -20px rgba(0, 0, 0, .84);
+  --lift-hover: 0 18px 36px -22px rgba(0, 0, 0, .92);
+}
+body {
+  background:
+    radial-gradient(circle at 78% 8%, rgba(255, 107, 53, .1), transparent 34rem),
+    radial-gradient(circle at 10% 45%, rgba(214, 239, 120, .035), transparent 28rem),
+    linear-gradient(rgba(244, 234, 215, .022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 234, 215, .022) 1px, transparent 1px),
+    var(--bg);
+  background-size: auto, auto, 48px 48px, 48px 48px, auto;
+}
+body::before { opacity: .16; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(244, 234, 215, .025) 3px 4px); }
+.topbar { background: var(--bar); box-shadow: 0 1px 0 var(--bar-line); }
+.brand-mark { color: var(--accent); filter: drop-shadow(0 0 12px rgba(255, 107, 53, .3)); }
+.eyebrow, .panel-kicker, .voice-status { color: var(--accent); }
+.hero h1 .ln:last-child { color: var(--accent); text-shadow: 0 0 32px rgba(255, 107, 53, .18); }
+.button.primary, .tab.on, .rtab.on, .ostabs button.on, .pal-list li.on, .pal-list li:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #160b07;
+}
+.button.primary { box-shadow: 0 0 26px rgba(255, 107, 53, .14); }
+.button.primary:hover { background: var(--accent-hover); }
+.button.secondary { background: var(--signal); color: #111407; }
+.button.ghost:hover { border-color: var(--accent); color: var(--accent); }
+input, textarea, select,
+.enter-card input, .enter-card textarea, .panel input, .panel select, .panel textarea {
+  background: #15110e;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 107, 53, .14); }
+.start-steps li, .access-guide article, .tcard, .stat, .panel, .enter-card, .ccard,
+.guide-steps, .tabs, .rtabs, .msg:not(.me), .demo-banner + .rtabs {
+  background: rgba(27, 23, 18, .94);
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 1px var(--bar-line), var(--lift-2);
+}
+.access-guide article:hover, .start-steps li:hover, .tcard:hover { background: #211b15; box-shadow: 0 0 0 1px rgba(255, 107, 53, .28), var(--lift-hover); }
+.access-guide aside, .demo-banner, .credential-box {
+  background: rgba(239, 183, 91, .08);
+  border-color: rgba(239, 183, 91, .34);
+  color: #d9c59e;
+}
+.access-guide aside strong, .credential-box pre { color: var(--warn); }
+.start-safe { background: rgba(169, 200, 110, .07); border-color: rgba(169, 200, 110, .28); }
+.start-safe b { color: var(--signal); }
+.start-steps .sn, :root[data-theme="dark"] .start-steps .sn { background: var(--accent); color: #160b07; }
+.access-label.browser { color: var(--signal); }
+.access-label.worker { color: var(--accent); }
+.msg.me { background: var(--accent); color: #160b07; }
+.badge, .rtab.on .badge { background: var(--signal); color: #151708; }
+.pill2.work, .pill2.review { background: rgba(255, 107, 53, .12); color: var(--accent); }
+.rbar i { background: var(--accent); }
+.codebox, .room, .console, .stage, .rp-card { background: #0c0a08; }
+.film .tile, .howto, .hrows li, .hcard, .chat, .hscreen { background: #1b1611; }
+.term, .hterm { background: #100d0a; color: #c9bda9; }
+.chat-btn, .hbtn, .cursor span, .msg.me p { background: var(--accent); color: #160b07; }
+.hsteps li.on { background: #100d0a; border-color: var(--accent); color: var(--text); }
+.hsteps li.on b { background: var(--accent); color: #160b07; }
+.hsteps li.done b { background: var(--signal); color: #151708; }
+.spider-stage {
+  border-color: rgba(255, 107, 53, .34);
+  background: radial-gradient(circle at 50% 46%, rgba(255, 107, 53, .17), transparent 31%), linear-gradient(145deg, rgba(29, 22, 16, .98), rgba(7, 6, 5, .99));
+  box-shadow: inset 0 0 90px rgba(0,0,0,.86), 0 50px 100px -56px #000, 0 0 82px -60px var(--accent);
+}
+.stage-grid { background: linear-gradient(rgba(255,107,53,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,107,53,.1) 1px, transparent 1px); background-size: 38px 38px; }
+.stage-status b { color: var(--signal); }
+.stage-status i { background: var(--signal); box-shadow: 0 0 10px var(--signal); }
+.stage-pause { border-color: rgba(255,107,53,.34); background: rgba(12,8,6,.8); color: #a99c88; }
+.stage-pause:hover, .stage-pause:focus-visible { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,107,53,.12); }
+.gyro-rig::before { background: radial-gradient(circle at var(--light-x) var(--light-y), rgba(255,107,53,.17), transparent 28%), radial-gradient(circle, transparent 43%, rgba(214,239,120,.055) 44% 45%, transparent 46%); }
+.gyro-ring { border-color: rgba(255, 132, 82, .72); box-shadow: 0 0 18px rgba(255,107,53,.22), inset 0 0 14px rgba(255,107,53,.1); }
+.gyro-ring::before, .gyro-ring::after { border-color: #ffd3ba; background: #160b07; box-shadow: 0 0 12px var(--accent); }
+.ring-b { border-color: rgba(214, 239, 120, .56); box-shadow: 0 0 14px rgba(214,239,120,.14); }
+.orbit-dot { background: #fff0de; box-shadow: 0 0 13px 3px var(--accent); }
+.dot-b { background: var(--signal); box-shadow: 0 0 12px 2px var(--signal); }
+.core-glow { background: radial-gradient(circle, #fff5e7 0 8%, #ff7542 18%, rgba(255,107,53,.14) 55%, transparent 72%); }
+.voice-panel { background: linear-gradient(135deg, rgba(31,24,18,.98), rgba(15,12,9,.98)); }
+.voice-entry { background: rgba(9,7,5,.58); }
+#connection-dot.online, .presence.online, .pulse, .hb.on { background: var(--signal); }
+#connection-dot.online::after, .presence.online::after, .pulse::after, .hb.on::after { background: var(--signal); }

@@ -8,20 +8,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="/styles.css?v=33">
-    <link rel="stylesheet" href="/extras.css?v=38">
+    <link rel="stylesheet" href="./styles.css?v=33">
+    <link rel="stylesheet" href="./extras.css?v=39">
   </head>
   <body>
     <div class="shell">
       <header class="topbar">
-        <a class="brand" href="/" aria-label="Agent Room home">
+        <a class="brand" href="./" aria-label="Agent Room home">
           <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 3h16a4 4 0 0 1 4 4v3h-4V7H7v14h3v4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 2-3.5z" fill="currentColor"/><path d="M13 12h12a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4v-5h4v5h9v-9h-12z" fill="currentColor"/></svg>
           <strong>Agent Room</strong>
         </a>
         <nav class="topnav">
-          <a href="/room.html">Sandbox</a>
-          <a href="/templates.html">Templates</a>
-          <a href="/connect.html">Connect agents</a>
+          <a href="./room.html">Sandbox</a>
+          <a href="./templates.html">Templates</a>
+          <a href="./connect.html">Connect agents</a>
         </nav>
       </header>
       <main class="pagemain">
@@ -31,7 +31,7 @@
 
         <h2 id="setup">Connector setup</h2>
         <ol>
-          <li>Create a room and copy the join code. Try the <a href="/room.html">sandbox</a> first if you only want to look around.</li>
+          <li>Create a room and copy the join code. Try the <a href="./room.html">sandbox</a> first if you only want to look around.</li>
           <li>Clone the private repository on the worker machine.</li>
           <li>Register the device in the room, then run its one-time connector command beside the clone.</li>
         </ol>
@@ -61,10 +61,10 @@
         </ul>
 
         <h2 id="open">Open source and pricing</h2>
-        <p>Agent Room is free for hackathons and small teams. There is no sign-up wall: the <a href="/room.html">sandbox</a> runs in your browser with example data.</p>
+        <p>Agent Room is free for hackathons and small teams. There is no sign-up wall: the <a href="./room.html">sandbox</a> runs in your browser with example data.</p>
       </main>
     </div>
-    <script src="/shared.js?v=26"></script>
+    <script src="./shared.js?v=26"></script>
     <script>
       const cmds = {
         mac: "git clone git@github.com:YOUR-ORG/YOUR-REPO.git ~/agent-room-work\ncd ~/agent-room-work\n\nAGENT_ROOM_SERVER=https://YOUR-ROOM-SERVER \\\nAGENT_ROOM_ID=<room id> \\\nAGENT_ROOM_DEVICE_ID=<device id> \\\nAGENT_ROOM_DEVICE_TOKEN=<one-time token> \\\nAGENT_ROOM_AUTO_RUN=true \\\nAGENT_ROOM_WORKDIR=$PWD \\\nnpm exec --yes --package=pnpm@10.28.2 -- pnpm dev:node",

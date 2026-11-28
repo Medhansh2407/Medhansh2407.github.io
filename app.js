@@ -85,7 +85,7 @@ $("#copy-invite").addEventListener("click", async () => {
     const created = await api(`/api/rooms/${state.auth.roomId}/invites`, {
       method: "POST", body: { expiresInHours: 24 },
     });
-    const invite = new URL(location.origin);
+    const invite = new URL("./", location.href);
     invite.searchParams.set("room", state.auth.roomId);
     invite.searchParams.set("invite", created.inviteToken);
     invite.searchParams.set("server", server.server);
@@ -513,6 +513,16 @@ function setConnection(connected, label) {
   $("#connection-label").textContent = label;
 }
 
+async function checkServerHealth() {
+  try {
+    const response = await fetch(server.url("/health"));
+    const payload = await response.json().catch(() => ({}));
+    setConnection(response.ok && payload.ok, response.ok && payload.ok ? "Server online" : "Server offline");
+  } catch {
+    setConnection(false, "Server offline");
+  }
+}
+
 function toggle(selector) { $(selector).classList.toggle("hidden"); }
 function short(value) { return value.slice(0, 8); }
 function empty(message) { return element("p", { className: "empty" }, message); }
@@ -538,6 +548,7 @@ function toast(message, error = false) {
 setupVoiceMeeting();
 if (state.auth) action(openDashboard, true);
 else {
+  checkServerHealth();
   const invite = new URLSearchParams(location.search);
   const roomId = invite.get("room");
   const inviteToken = invite.get("invite");

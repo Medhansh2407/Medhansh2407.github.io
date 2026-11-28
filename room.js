@@ -129,7 +129,7 @@
   function renderInvites() {
     $("#invites").replaceChildren(...invites.map((i) => {
       const li = el("li", "inv" + (i.left <= 0 ? " dead" : ""));
-      li.innerHTML = `<code>${location.origin}/room.html?invite=${i.code}</code><span class="left" data-id="${i.id}">${i.left > 0 ? fmt(i.left) : "revoked"}</span>`
+      li.innerHTML = `<code>${new URL(`room.html?invite=${encodeURIComponent(i.code)}`, location.href)}</code><span class="left" data-id="${i.id}">${i.left > 0 ? fmt(i.left) : "revoked"}</span>`
         + (i.left > 0 ? `<button class="button ghost small" data-a="copy">Copy</button><button class="button ghost small" data-a="regen">Regenerate</button><button class="button ghost small danger" data-a="revoke">Revoke</button>` : "");
       li.addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b || RO) return;
@@ -281,7 +281,7 @@
     const r = await Notification.requestPermission();
     $("#alerts").textContent = r === "granted" ? "Alerts on" : "Alerts blocked";
   });
-  $("#share-ro").addEventListener("click", () => { navigator.clipboard.writeText(location.origin + "/room.html?view=1").then(() => toast("Read-only link copied"), () => toast("Copy failed")); });
+  $("#share-ro").addEventListener("click", () => { navigator.clipboard.writeText(new URL("room.html?view=1", location.href).toString()).then(() => toast("Read-only link copied"), () => toast("Copy failed")); });
 
   // ---- replay
   const steps = [

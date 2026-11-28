@@ -96,7 +96,7 @@
     });
   }
   const link = () => {
-    const u = new URL("/connect.html", location.origin);
+    const u = new URL("connect.html", location.href);
     u.searchParams.set("room", auth.roomId);
     u.searchParams.set("join", auth.joinCode);
     u.searchParams.set("server", server.server);
@@ -134,7 +134,9 @@
     $("#owner-token").textContent = auth.adminToken;
     const dashboard = $("#open-dashboard");
     dashboard.hidden = demo;
-    dashboard.href = `/?server=${encodeURIComponent(server.server)}`;
+    const dashboardUrl = new URL("./", location.href);
+    dashboardUrl.searchParams.set("server", server.server);
+    dashboard.href = dashboardUrl.toString();
     setStep(2);
     known = new Set();
     clearInterval(timer);
