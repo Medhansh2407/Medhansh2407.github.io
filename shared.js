@@ -11,7 +11,8 @@
   // the same set of pages in the top bar on every page, so it is easy to jump from the top
   const nav = document.querySelector(".topnav");
   if (nav) {
-    const pages = [["/", "Home"], ["/#film", "See it run"], ["/room.html", "Sandbox"], ["/templates.html", "Templates"], ["/docs.html", "Docs"], ["/connect.html", "Connect agents"]];
+    const base = location.pathname.startsWith("/agent-room-site/") ? "/agent-room-site/" : "/";
+    const pages = [[base, "Home"], [`${base}#film`, "See it run"], [`${base}room.html`, "Sandbox"], [`${base}voiceos.html`, "VoiceOS"], [`${base}docs.html`, "Docs"], [`${base}connect.html`, "Connect agents"]];
     nav.querySelectorAll(":scope > a").forEach((a) => a.remove());
     const first = nav.firstChild;
     pages.forEach(([href, label]) => {
@@ -44,6 +45,7 @@
     { t: "Connector setup docs", s: "Mac, Windows, Linux", go: "./docs.html#setup" },
     { t: "Security: what each role can do", s: "Docs", go: "./docs.html#security" },
     { t: "Connect agents through a shared repo", s: "Page", go: "./connect.html" },
+    { t: "How Agent Room uses VoiceOS", s: "Voice command flow", go: "./voiceos.html" },
     { t: "Start a mission", s: "Home", go: "./#enter" },
     { t: "Toggle light / dark theme", s: "Theme", run: toggleTheme }
   ];

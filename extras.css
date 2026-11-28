@@ -93,8 +93,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .hero h1 { font-size: clamp(54px, 7vw, 96px); text-wrap: balance; }
 .hero h1 .ln > span { display: inline-block; white-space: nowrap; }
 .hero h1 .ln:last-child { color: var(--accent); text-shadow: 0 0 28px rgba(111, 240, 218, .17); }
-.voiceos-note { display: flex; align-items: center; gap: 10px; max-width: 450px; margin: 18px 0 0; color: var(--text-2); font-size: 14px; }
-.voiceos-note span { flex: none; padding: 5px 8px; border: 1px solid rgba(111,240,218,.32); border-radius: 999px; color: var(--accent); font: 500 10px var(--mono); letter-spacing: .12em; box-shadow: 0 0 18px rgba(111,240,218,.08); }
+.voiceos-note { display: flex; align-items: center; gap: 10px; max-width: 530px; margin: 18px 0 0; color: var(--text-2); font-size: 14px; text-decoration: none; }
+.voiceos-note > span:first-child { flex: none; padding: 5px 8px; border: 1px solid rgba(111,240,218,.32); border-radius: 999px; color: var(--accent); font: 500 10px var(--mono); letter-spacing: .12em; box-shadow: 0 0 18px rgba(111,240,218,.08); }
+.voiceos-note b { flex: none; color: var(--accent); font-weight: 600; }
+.voiceos-note:hover b { text-decoration: underline; }
 .button.primary { background: var(--accent); color: #04100d; border-color: var(--accent); box-shadow: 0 0 24px rgba(111,240,218,.13); }
 .button.primary:hover { background: var(--accent-hover); }
 .start-steps li, .access-guide article, .tcard, .stat, .panel, .enter-card { background: rgba(13, 19, 20, .88); box-shadow: 0 0 0 1px var(--line-strong), 0 18px 50px -34px #000; }
@@ -150,6 +152,29 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (max-width: 1050px) { .hero { grid-template-columns: 1fr; }.spider-stage { min-height: 560px; }.hero-copy { max-width: 760px; } }
 @media (max-width: 700px) { .hero h1 { font-size: clamp(44px, 14vw, 54px); }.voiceos-note { align-items: flex-start; }.spider-stage { min-height: 430px; border-radius: 18px; }.stage-hint { display: none; }.voice-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .gyro-ring, .orbit-dot, .claude-core, .core-glow { animation: none !important; }.gyro-rig { transform: none !important; } }
+
+/* VoiceOS explainer */
+.voiceos-page { max-width: 1200px; }
+.voiceos-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr); gap: 56px; align-items: center; padding: 72px 0 48px; }
+.voiceos-hero h1 { max-width: 760px; font-size: clamp(48px, 6.5vw, 86px); line-height: .96; letter-spacing: -.05em; }
+.voiceos-hero .plede { max-width: 660px; margin: 24px 0 0; color: var(--text-2); font-size: 20px; }
+.voiceos-signal { position: relative; min-height: 330px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(111,240,218,.24); border-radius: 26px; background: radial-gradient(circle, rgba(35,137,255,.22), transparent 36%), #060a0b; }
+.voiceos-signal::before, .voiceos-signal::after { content: ""; position: absolute; border: 1px solid rgba(111,240,218,.32); border-radius: 50%; animation: voice-wave 3s ease-out infinite; }
+.voiceos-signal::before { width: 150px; height: 150px; }.voiceos-signal::after { width: 250px; height: 250px; animation-delay: 1.5s; }
+.voiceos-mic { position: relative; z-index: 2; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--accent); color: #04100d; box-shadow: 0 0 50px rgba(111,240,218,.26); }
+.voiceos-mic svg { width: 42px; height: 42px; }
+@keyframes voice-wave { 0% { transform: scale(.6); opacity: 0; } 25% { opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+.voice-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 16px 0 64px; padding: 0; list-style: none; counter-reset: voice-step; }
+.voice-flow li { position: relative; min-height: 210px; padding: 22px 18px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); counter-increment: voice-step; }
+.voice-flow li::before { content: "0" counter(voice-step); display: block; margin-bottom: 28px; color: var(--accent); font: 500 12px var(--mono); }
+.voice-flow li:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; right: -11px; top: 50%; color: var(--accent); }
+.voice-flow h2 { margin: 0 0 8px; font-size: 19px; }.voice-flow p { margin: 0; color: var(--text-2); font-size: 14px; }
+.voice-boundary { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; margin-bottom: 64px; padding: 32px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--surface); }
+.voice-boundary h2 { font-size: 32px; }.voice-boundary p { color: var(--text-2); }.voice-boundary ul { margin: 0; padding-left: 20px; color: var(--text-2); }
+.voice-code { margin: 0; padding: 20px; overflow: auto; border-radius: 14px; background: #05090a; color: #91aaa4; font: 12px/1.7 var(--mono); }
+.voice-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 64px; padding: 32px; border-radius: 20px; background: var(--accent); color: #04100d; }.voice-cta h2 { font-size: 30px; }.voice-cta p { margin: 8px 0 0; }.voice-cta .button { flex: none; background: #04100d; color: #fff; }
+@media (max-width: 900px) { .voiceos-hero, .voice-boundary { grid-template-columns: 1fr; }.voice-flow { grid-template-columns: 1fr; }.voice-flow li { min-height: 0; }.voice-flow li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -15px; }.voice-cta { align-items: flex-start; flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .voiceos-signal::before, .voiceos-signal::after { animation: none; } }
 
 /* start here: plain-English steps */
 .start { margin: 0 auto; padding: 24px 0 72px; }
