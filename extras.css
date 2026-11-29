@@ -93,10 +93,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .hero h1 { font-size: clamp(54px, 7vw, 96px); text-wrap: balance; }
 .hero h1 .ln > span { display: inline-block; white-space: nowrap; }
 .hero h1 .ln:last-child { color: var(--accent); text-shadow: 0 0 28px rgba(111, 240, 218, .17); }
-.voiceos-note { display: flex; align-items: center; gap: 10px; max-width: 530px; margin: 18px 0 0; color: var(--text-2); font-size: 14px; text-decoration: none; }
-.voiceos-note > span:first-child { flex: none; padding: 5px 8px; border: 1px solid rgba(111,240,218,.32); border-radius: 999px; color: var(--accent); font: 500 10px var(--mono); letter-spacing: .12em; box-shadow: 0 0 18px rgba(111,240,218,.08); }
-.voiceos-note b { flex: none; color: var(--accent); font-weight: 600; }
-.voiceos-note:hover b { text-decoration: underline; }
+.spawn-note { display: flex; align-items: center; gap: 10px; max-width: 570px; margin: 18px 0 0; color: var(--text-2); font-size: 14px; text-decoration: none; }
+.spawn-note > span:first-child { flex: none; padding: 5px 8px; border: 1px solid rgba(111,240,218,.32); border-radius: 999px; color: var(--accent); font: 500 10px var(--mono); letter-spacing: .12em; box-shadow: 0 0 18px rgba(111,240,218,.08); }
+.spawn-note b { flex: none; color: var(--accent); font-weight: 600; }
+.spawn-note:hover b { text-decoration: underline; }
 .button.primary { background: var(--accent); color: #04100d; border-color: var(--accent); box-shadow: 0 0 24px rgba(111,240,218,.13); }
 .button.primary:hover { background: var(--accent-hover); }
 .start-steps li, .access-guide article, .tcard, .stat, .panel, .enter-card { background: rgba(13, 19, 20, .88); box-shadow: 0 0 0 1px var(--line-strong), 0 18px 50px -34px #000; }
@@ -150,7 +150,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .voice-entry strong, .voice-entry small { display: block; }.voice-entry small { margin: 3px 0 8px; color: var(--text-3); font: 11px var(--mono); }.voice-entry p { margin: 0; color: var(--text-2); }
 
 @media (max-width: 1050px) { .hero { grid-template-columns: 1fr; }.spider-stage { min-height: 560px; }.hero-copy { max-width: 760px; } }
-@media (max-width: 700px) { .hero h1 { font-size: clamp(44px, 14vw, 54px); }.voiceos-note { align-items: flex-start; }.spider-stage { min-height: 430px; border-radius: 18px; }.stage-hint { display: none; }.voice-grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .hero h1 { font-size: clamp(44px, 14vw, 54px); }.spawn-note { align-items: flex-start; }.spider-stage { min-height: 430px; border-radius: 18px; }.stage-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .gyro-ring, .orbit-dot, .claude-core, .core-glow { animation: none !important; }.gyro-rig { transform: none !important; } }
 
 /* VoiceOS explainer */

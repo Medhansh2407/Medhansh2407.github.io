@@ -41,7 +41,7 @@
             <div class="hero-copy">
               <h1><span class="ln"><span>One mission.</span></span><span class="ln"><span>Every agent</span></span><span class="ln"><span>in sync.</span></span></h1>
               <p class="lede">Give your AI agents one shared goal. They split the work, save it to your GitHub repo, and you approve the result.</p>
-              <a class="voiceos-note" href="./voiceos.html"><span>VOICEOS</span><span>Speak to one agent or run the whole room like a live meeting.</span><b>See how →</b></a>
+              <a class="spawn-note" href="./docs.html#setup"><span>LEAN SPAWN</span><span>Start workers only for ready tasks. Send bounded context. Return evidence. Exit.</span><b>See how →</b></a>
               <div class="hero-actions">
                 <a class="button primary" href="#create-room-form" data-tab-link="create-room-form">Start a mission</a>
                 <a class="button text" href="#join-device-form" data-tab-link="join-device-form">Join a teammate</a>
@@ -323,32 +323,6 @@
                 <button class="button primary" type="submit">Assign task</button>
               </form>
               <div id="tasks" class="task-board"></div>
-            </section>
-
-            <section id="voice-meeting-panel" class="panel voice-panel span-2" aria-labelledby="voice-title">
-              <div class="section-heading">
-                <div><p class="panel-kicker">Live command channel</p><h2 id="voice-title">VoiceOS Meeting</h2></div>
-                <span id="voice-meeting-status" class="voice-status" role="status">Ready</span>
-              </div>
-              <div class="voice-grid">
-                <div class="voice-controls">
-                  <label for="voice-target">Speak to agent</label>
-                  <select id="voice-target" aria-describedby="voice-target-help"></select>
-                  <p id="voice-target-help" class="field-help">Only online sessions can receive a live directive.</p>
-                  <label for="voice-transcript">Reviewed transcript</label>
-                  <textarea id="voice-transcript" rows="4" aria-describedby="voice-transcript-help" placeholder="Tell the selected agent what to do next..."></textarea>
-                  <p id="voice-transcript-help" class="field-help">Agent Room sends only reviewed text. Your browser's speech provider may process microphone audio.</p>
-                  <div class="voice-actions">
-                    <button id="voice-listen" class="button secondary" type="button">Start dictation</button>
-                    <button id="voice-send" class="button primary" type="button">Send directive</button>
-                    <button id="voiceos-launch" class="button ghost" type="button">Open VoiceOS</button>
-                  </div>
-                </div>
-                <div class="voice-history">
-                  <h3 id="voice-log-heading">Meeting transcript</h3>
-                  <div id="voice-log" role="log" aria-labelledby="voice-log-heading"></div>
-                </div>
-              </div>
             </section>
 
             <section id="owner-approvals" class="panel">

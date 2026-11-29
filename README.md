@@ -20,9 +20,9 @@ AGENT_ROOM_WEB_ORIGINS=https://your-site.example
 
 Use `/connect.html?demo=1` only for the explicit browser-only demo. A server failure never silently creates a fake room.
 
-## VoiceOS meeting
+## Credit-aware spawning
 
-Once a room has an online agent, its dashboard can dictate or type a reviewed directive, route it to one device-scoped session, and read the durable transcript aloud. **Open VoiceOS** launches the local `voiceos://` handler without placing credentials or transcript text in the URL.
+Agent Room starts a fresh worker only for a ready task, sends bounded task and recent issue context, captures evidence, and lets the worker exit. It does not keep idle model processes alive.
 
 ## Hero asset
 

@@ -5,8 +5,6 @@ const state = {
   auth: storedAuth?.server === server.server ? storedAuth : null,
   snapshot: null,
   polling: null,
-  voiceRecognition: null,
-  voiceSource: "typed",
 };
 if (storedAuth && !state.auth) localStorage.removeItem(storageKey);
 
@@ -232,8 +230,6 @@ function render() {
   renderSupervisor(room.supervisor, room.devices, room.accessRole === "room_owner");
   populateTargets(room.devices);
   populateDependencies(room.tasks);
-  populateVoiceTargets(room.devices);
-  renderVoiceLog(room.voiceDirectives || []);
 }
 
 function renderTasks(tasks) {
@@ -381,103 +377,6 @@ function populateDependencies(tasks) {
   for (const option of select.options) option.selected = selected.has(option.value);
 }
 
-function setupVoiceMeeting() {
-  const panel = $("#voice-meeting-panel");
-  if (!panel) return;
-  const status = $("#voice-meeting-status");
-  const transcript = $("#voice-transcript");
-  const listen = $("#voice-listen");
-
-  transcript.addEventListener("input", () => { state.voiceSource = "typed"; });
-  listen.addEventListener("click", () => {
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Recognition) {
-      status.textContent = "Speech recognition is unavailable here. Type the directive instead.";
-      return;
-    }
-    if (state.voiceRecognition) return state.voiceRecognition.stop();
-    const recognition = new Recognition();
-    recognition.lang = navigator.language || "en-US";
-    recognition.interimResults = true;
-    recognition.continuous = false;
-    recognition.onstart = () => {
-      listen.textContent = "Stop listening";
-      status.textContent = "Listening — your browser's speech service may process audio. Review before sending.";
-    };
-    recognition.onresult = (event) => {
-      transcript.value = [...event.results].map((result) => result[0].transcript).join(" ").trim();
-      state.voiceSource = "speech";
-    };
-    recognition.onerror = (event) => { status.textContent = `Dictation stopped: ${event.error}`; };
-    recognition.onend = () => {
-      state.voiceRecognition = null;
-      listen.textContent = "Start dictation";
-      if (transcript.value.trim()) status.textContent = "Transcript ready. Review it, then send.";
-    };
-    state.voiceRecognition = recognition;
-    recognition.start();
-  });
-
-  $("#voice-send").addEventListener("click", async () => {
-    const [targetDeviceId, targetSessionId] = $("#voice-target").value.split("|");
-    const text = transcript.value.trim();
-    if (!targetDeviceId || !targetSessionId || !text) {
-      status.textContent = "Choose an online agent and enter a directive first.";
-      return;
-    }
-    await action(async () => {
-      const decisionToken = $("#decision-token")?.value.trim();
-      await api(`/api/rooms/${state.auth.roomId}/voice-directives`, {
-        method: "POST",
-        ...(decisionToken ? { token: decisionToken } : {}),
-        body: { targetDeviceId, targetSessionId, text, source: state.voiceSource },
-      });
-      transcript.value = "";
-      state.voiceSource = "typed";
-      status.textContent = "Directive recorded and routed to the selected connector.";
-      await refresh();
-    });
-  });
-
-  $("#voiceos-launch").addEventListener("click", () => {
-    status.textContent = "Opening VoiceOS — credentials and transcript stay in Agent Room.";
-    location.href = "voiceos://";
-  });
-}
-
-function populateVoiceTargets(devices) {
-  const select = $("#voice-target");
-  const previous = select.value;
-  const options = devices.filter((device) => device.status === "online").flatMap((device) =>
-    device.sessions.map((session) => element("option", {
-      value: `${device.id}|${session.id}`,
-    }, `${device.name} / ${session.name} · ${session.role}`)));
-  select.replaceChildren(...options);
-  if ([...select.options].some((option) => option.value === previous)) select.value = previous;
-  $("#voice-send").disabled = options.length === 0;
-  if (!options.length) $("#voice-meeting-status").textContent = "Waiting for an online agent";
-}
-
-function renderVoiceLog(directives) {
-  const target = $("#voice-log");
-  if (!directives.length) return target.replaceChildren(empty("No meeting directives yet."));
-  target.replaceChildren(...directives.slice(-30).reverse().map((directive) => {
-    const item = element("article", { className: "voice-entry" },
-      element("div", {},
-        element("strong", {}, `${directive.senderName} → ${directive.targetSessionId}`),
-        element("small", {}, `${directive.source} · ${new Date(directive.createdAt).toLocaleTimeString()}`),
-        element("p", {}, directive.text)));
-    const speak = element("button", { className: "button ghost small", type: "button" }, "Read aloud");
-    speak.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) return toast("Speech playback is unavailable", true);
-      speechSynthesis.cancel();
-      speechSynthesis.speak(new SpeechSynthesisUtterance(directive.text));
-    });
-    item.append(speak);
-    return item;
-  }));
-}
-
 async function api(path, options = {}) {
   const headers = { "content-type": "application/json" };
   const token = options.token ?? state.auth?.accessToken ?? state.auth?.adminToken;
@@ -545,7 +444,6 @@ function toast(message, error = false) {
   toast.timer = setTimeout(() => { target.className = ""; }, error ? 6_000 : 3_500);
 }
 
-setupVoiceMeeting();
 if (state.auth) action(openDashboard, true);
 else {
   checkServerHealth();

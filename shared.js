@@ -12,7 +12,7 @@
   const nav = document.querySelector(".topnav");
   if (nav) {
     const base = location.pathname.startsWith("/agent-room-site/") ? "/agent-room-site/" : "/";
-    const pages = [[base, "Home"], [`${base}#film`, "See it run"], [`${base}room.html`, "Sandbox"], [`${base}voiceos.html`, "VoiceOS"], [`${base}docs.html`, "Docs"], [`${base}connect.html`, "Connect agents"]];
+    const pages = [[base, "Home"], [`${base}#film`, "See it run"], [`${base}room.html`, "Sandbox"], [`${base}docs.html`, "Docs"], [`${base}connect.html`, "Connect agents"]];
     nav.querySelectorAll(":scope > a").forEach((a) => a.remove());
     const first = nav.firstChild;
     pages.forEach(([href, label]) => {
@@ -45,7 +45,7 @@
     { t: "Connector setup docs", s: "Mac, Windows, Linux", go: "./docs.html#setup" },
     { t: "Security: what each role can do", s: "Docs", go: "./docs.html#security" },
     { t: "Connect agents through a shared repo", s: "Page", go: "./connect.html" },
-    { t: "How Agent Room uses VoiceOS", s: "Voice command flow", go: "./voiceos.html" },
+    { t: "How credit-aware spawning works", s: "Lean worker lifecycle", go: "./docs.html#setup" },
     { t: "Start a mission", s: "Home", go: "./#enter" },
     { t: "Toggle light / dark theme", s: "Theme", run: toggleTheme }
   ];
